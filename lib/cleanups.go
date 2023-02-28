@@ -5,12 +5,14 @@ import (
 )
 
 var Cleanups = map[string]func(string) string{
-	"https?://(www\\.)?amazon\\..*?(/.*?)?/dp/.*": func(url string) string {
+	"https?://(www\\.)?amazon\\..*?(/.*?)?/[gd]p/.*": func(url string) string {
 		url += "/"
-		re := regexp.MustCompile("^https?://(www\\.)?amazon\\.(.*?)(/.*?)?/dp/(.*?)[/?]")
+		// re := regexp.MustCompile("^https?://(www\\.)?amazon\\.(.*?)(/.*?)?/[gd]p/(.*?)[/?]")
+		re := regexp.MustCompile("^https?://(www\\.)?amazon\\.(.*?)(/.*?)?/(dp|gp/product)/(.*?)[/?]")
+		// re := regexp.MustCompile("^https?://(www\\.)?amazon\\.(.*?)(/.*?)?/(dp|gp)(/product)?/(.*?)[/?]") // not sure if dp can have /product, in case uncomment this and adjust the indexes
 		match := re.FindStringSubmatch(url)[2:]
 		tld := match[0]
-		productID := match[2]
+		productID := match[3]
 		return "https://www.amazon." + tld + "/dp/" + productID
 	},
 	"https?://open\\.spotify\\.com/(track|playlist|album)/.*": func(url string) string {
