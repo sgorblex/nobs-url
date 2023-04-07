@@ -37,7 +37,7 @@ var Cleanups = map[string]func(string) string{
 		}
 		return "https://www.reddit.com/r/" + subreddit + "/comments/" + postID
 	},
-	"https?://(www\\.)youtube\\.com/watch.*\\?.*v=.*": func(url string) string {
+	"https?://(www|m\\.)youtube\\.com/watch.*\\?.*v=.*": func(url string) string {
 		params := parseGet(url)
 		res := "https://youtu.be/" + params["v"]
 		if playlist, ok := params["list"]; ok {
