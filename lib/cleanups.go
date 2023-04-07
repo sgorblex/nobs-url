@@ -15,9 +15,9 @@ var Cleanups = map[string]func(string) string{
 		productID := match[3]
 		return "https://www.amazon." + tld + "/dp/" + productID
 	},
-	"https?://open\\.spotify\\.com/(track|playlist|album)/.*": func(url string) string {
+	"https?://open\\.spotify\\.com/(track|playlist|album|episode|show)/.*": func(url string) string {
 		url += "/"
-		re := regexp.MustCompile("^https?://open\\.spotify\\.com/(track|playlist|album)/(.*?)[/?]")
+		re := regexp.MustCompile("^https?://open\\.spotify\\.com/(track|playlist|album|episode|show)/(.*?)[/?]")
 		match := re.FindStringSubmatch(url)[1:]
 		mediaType := match[0]
 		mediaID := match[1]
