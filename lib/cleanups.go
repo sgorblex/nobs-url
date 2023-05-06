@@ -29,7 +29,7 @@ var Cleanups = map[string]func(string) string{
 		match := re.FindStringSubmatch(url)[2:]
 		subreddit := match[0]
 		postID := match[1]
-		re = regexp.MustCompile("^https?://(www\\.)?reddit\\.com/r/.*/comment/(.*?)[/?]")
+		re = regexp.MustCompile("^https?://(www\\.)?reddit\\.com/r/.*/.*/(.*?)[/?]")
 		match = re.FindStringSubmatch(url)
 		if len(match) > 0 {
 			commentID := match[2]
