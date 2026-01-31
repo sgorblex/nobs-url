@@ -53,10 +53,10 @@ var Cleanups = map[string]func(string) string{
 		return res
 	},
 	// Instagram
-	"https?://www\\.instagram\\.com/p/.*": func(url string) string {
+	"https?://www\\.instagram\\.com/(p|reel)/.*": func(url string) string {
 		url += "/"
-		re := regexp.MustCompile("^https?://www\\.instagram\\.com/p/(.*?)/")
-		match := re.FindStringSubmatch(url)[1:]
+		re := regexp.MustCompile("^https?://www\\.instagram\\.com/(p|reel)/(.*?)/")
+		match := re.FindStringSubmatch(url)[2:]
 		contentID := match[0]
 		return "https://www.instagram.com/p/" + contentID
 	},
